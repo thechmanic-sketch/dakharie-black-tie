@@ -1,0 +1,49 @@
+/* Black tie: shared header, menu, transitions, buttons, footer */
+:root{--void:#000;--plum:#111;--surf2:#1D1A1B;--champ:#D8C08A;--mauve:#B98A9C;--white:#F2EFEA;--mute:#9A9493;--disp:'Unbounded',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif;--pad:clamp(18px,3vw,44px);--ease:cubic-bezier(.16,1,.3,1)}
+.pg *,.pg *::before,.pg *::after{box-sizing:border-box;margin:0;padding:0}
+html.pg,html.pg body{overflow-x:clip}
+.pg body{background:var(--void);color:var(--white);font:400 17px/1.6 var(--body);-webkit-font-smoothing:antialiased}
+.pg img{display:block;max-width:100%}.pg a{color:inherit;text-decoration:none}.pg button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.pg :focus-visible{outline:2px solid var(--champ);outline-offset:3px}
+.pg .top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:16px var(--pad);transition:background .4s}
+.pg.scrolled .top{background:rgba(0,0,0,.92)}
+.top img{height:38px;width:auto}
+.hdr-r{display:flex;gap:10px;align-items:center}
+.menu-btn{font:700 13px var(--body)!important;color:var(--white)!important;min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(242,239,234,.35);transition:box-shadow .3s}
+.menu-btn:hover{box-shadow:inset 0 0 0 1.5px var(--champ)}
+.pg .hdr-cta,.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;background:var(--champ);color:#000;font:800 13px var(--disp);letter-spacing:-.01em;transition:transform .3s var(--ease)}
+.btn:hover,.pg .hdr-cta:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--white);box-shadow:inset 0 0 0 1.5px rgba(242,239,234,.35)}
+.todo{display:inline-block;background:var(--mauve);color:#000;font:700 12px var(--body);padding:3px 8px;border-radius:6px;margin-right:6px;vertical-align:middle}
+/* menu: full black, giant links that slide up one by one */
+.mnu{position:fixed;inset:0;z-index:200;background:#000;display:grid;grid-template-rows:auto 1fr auto;padding:20px var(--pad) 30px;opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+.mnu.on{opacity:1;visibility:visible;transition:opacity .35s}
+.mnu-x{justify-self:end;font:700 13px var(--body);min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(242,239,234,.35)}
+.mnu ul{list-style:none;align-self:center}
+.mnu li{overflow:hidden}
+.mnu li a{display:block;font:900 clamp(40px,8.5vw,120px)/1.02 var(--disp);letter-spacing:-.05em;color:var(--white);transform:translateY(105%);transition:transform .8s var(--ease) calc(var(--i) * 60ms + 120ms),color .25s}
+.mnu.on li a{transform:none}
+.mnu li a:hover,.mnu li a[aria-current]{color:var(--champ)}
+.mnu-f{display:flex;gap:26px;flex-wrap:wrap;font:500 14px var(--body);color:var(--mute)}
+.mnu-f a{min-height:44px;display:inline-flex;align-items:center}
+/* page transition: a camera flash, then black */
+.tro{position:fixed;inset:0;z-index:9000;pointer-events:none;background:#000;opacity:0}
+.tro::after{content:"";position:absolute;inset:0;background:#fff;opacity:0}
+html.tr-out .tro{opacity:1;transition:opacity .45s .12s}
+html.tr-out .tro::after{animation:trflash .55s ease-out}
+html.tr-in .tro{opacity:1}
+html.tr-in.tr-done .tro{opacity:0;transition:opacity .7s .05s}
+@keyframes trflash{0%{opacity:0}10%{opacity:.85}100%{opacity:0}}
+/* footer */
+.ft{padding:clamp(80px,10vw,140px) var(--pad) 40px;text-align:center;background:var(--void)}
+.ft h2{font:900 clamp(40px,8vw,120px)/.92 var(--disp);letter-spacing:-.05em}
+.ft p{color:var(--mute);margin:18px auto 30px;max-width:40ch}
+.ft nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;margin-top:70px;font:500 14px var(--body);color:var(--mute)}
+.ft nav a{min-height:44px;display:inline-flex;align-items:center}
+.ft nav a:hover{color:var(--white)}
+.ft .lg{width:min(300px,70vw);margin:0 auto 50px}
+/* lightbox */
+.ds-lb{background:rgba(0,0,0,.95)!important}.ds-lb p{font-family:var(--body)!important}
+html.rm *{animation-duration:.01ms!important;transition-duration:.01ms!important}
+@media (max-width:640px){.pg .hdr-cta{display:none}.top img{height:32px}}
+.top>a:first-child{display:inline-flex;align-items:center;min-height:44px}
